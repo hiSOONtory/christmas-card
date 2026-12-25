@@ -11,5 +11,8 @@
 원본의 높낮이·길이·울림을 조절하고 섞어 만들었습니다. carol.mp3는 징글벨(J. Pierpont, 1857)을 FluidR3 음원으로 새로 연주한 것입니다.
 
 ## 사진 (Pixabay Content License)
-- 트리와 선물, 별: pixabay.com/photos/tree-christmas-christmas-tree-gifts-1283772/ (Pexels)
+- 트리와 눈밭: pixabay.com/photos/christmas-tree-christmas-3009740/
+- 선물 상자: pixabay.com/photos/gifts-surprise-snow-winter-5788024/ (Bru-nO)
+- 달과 구름: pixabay.com/photos/cloudy-dark-full-moon-luna-moon-1869753/ (Pexels)
+- 별: pixabay.com/photos/tree-christmas-christmas-tree-gifts-1283772/ (Pexels)
 - 불꽃: pixabay.com/photos/ 2161423, 2161421 (ASimagined), 1880042 (christels)
