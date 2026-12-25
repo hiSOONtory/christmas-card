@@ -16,3 +16,6 @@
 - 달과 구름: pixabay.com/photos/cloudy-dark-full-moon-luna-moon-1869753/ (Pexels)
 - 별: pixabay.com/photos/tree-christmas-christmas-tree-gifts-1283772/ (Pexels)
 - 불꽃: pixabay.com/photos/ 2161423, 2161421 (ASimagined), 1880042 (christels)
+
+## 글꼴 (SIL Open Font License)
+- Gowun Batang, Nanum Pen Script: 카드에 쓰인 글자만 담았습니다. 문구를 바꿔 새 글자가 생기면 글꼴 파일도 다시 만들어야 합니다.

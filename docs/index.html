@@ -13,18 +13,19 @@
 <meta property="og:image" content="https://hisoontory.github.io/christmas-card/card6.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&display=swap">
 <style>
+@font-face{font-family:"Gowun Batang";font-weight:400;font-display:swap;src:url(gowun400.woff2?v=7) format("woff2")}
+@font-face{font-family:"Gowun Batang";font-weight:700;font-display:swap;src:url(gowun700.woff2?v=7) format("woff2")}
+@font-face{font-family:"Nanum Pen Script";font-display:swap;src:url(pen.woff2?v=7) format("woff2")}
 :root{color-scheme:dark;--cream:#fff3dc;--gold:#ffd98a}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:#071a35;color:var(--cream);font:17px/1.75 "Gowun Batang",serif;word-break:keep-all;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 #stage{position:fixed;inset:0;overflow:hidden;overflow:clip}
 #cam{position:absolute;inset:0;transition:transform 1.8s cubic-bezier(.45,0,.2,1)}
-#back{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask:url(sky.webp?v=6) no-repeat;mask:url(sky.webp?v=6) no-repeat}
+#back{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #scene{position:absolute;transform-origin:0 0}
 #scene>img{position:absolute;display:block;pointer-events:none}
-#dark,#lit{inset:0;width:100%;height:100%}
+#dark,#lit{top:0;left:0;width:100%;height:100%}
 #lit{opacity:0}
 #bg{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;object-position:50% 60%;filter:blur(26px) brightness(.5);display:none}
 .wide #bg{display:block}.wide #dark,.wide #lit{-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
@@ -49,17 +50,18 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 #close{display:block;margin:auto;min-height:46px;padding:0 24px;border-radius:23px;background:#a3141c;color:#fff6e6;font-weight:700}
 #again{position:absolute;left:50%;transform:translateX(-50%);bottom:max(2.4vh,calc(env(safe-area-inset-bottom) + 12px));min-height:46px;padding:0 24px;border-radius:24px;background:#a3141c;font-weight:700;box-shadow:0 6px 24px #0007;transition:opacity .6s}
 #load{position:absolute;inset:0;display:grid;place-items:center;background:#071a35;transition:opacity .9s;z-index:9}
+#load p{text-align:center}#out{display:block;margin:18px auto 0;width:max-content;padding:8px 24px;border-radius:24px;background:#a3141c;color:#fff6e6;font-weight:700;text-decoration:none}#out[hidden]{display:none}
 @media(max-height:640px){#letter{padding:22px 26px 18px;font-size:15px;line-height:1.6}}
 </style>
 </head>
 <body>
 <div id="stage">
-  <img id="bg" src="dark.jpg?v=6" alt="">
+  <img id="bg" alt="">
   <div id="cam">
   <div id="scene">
-    <img id="dark" src="dark.jpg?v=6" alt="달밤, 눈밭에 서 있는 크리스마스트리와 빨간 선물 상자">
-    <img id="lit" src="lit.jpg?v=6" alt="">
-    <img id="lid" src="lidd.webp?v=6" alt=""><img id="lidl" src="lid.webp?v=6" alt=""><img id="stari" src="star.webp?v=6" alt="">
+    <img id="dark" alt="달밤, 눈밭에 서 있는 크리스마스트리와 빨간 선물 상자">
+    <img id="lit" alt="">
+    <img id="lid" src="lidd.webp?v=7" alt=""><img id="lidl" src="lid.webp?v=7" alt=""><img id="stari" src="star.webp?v=7" alt="">
   </div>
   <canvas id="back"></canvas>
   <div id="flash"></div>
@@ -79,8 +81,13 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
   </article>
   <button id="again" class="off">편지 다시 보기</button>
   <button id="sound" aria-label="캐롤 끄기 또는 켜기"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z"/><path class="w" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5m0-5l-5 5"/></svg></button>
-  <div id="load">선물을 준비하는 중이에요</div>
+  <div id="load"><p>선물을 준비하는 중이에요<a id="out" hidden>사파리로 열기</a></p></div>
 </div>
+<script>
+// 카카오톡 안에서 안 열릴 때 바깥 브라우저로 여는 단추
+setTimeout(function(){if(window.cardReady)return;var a=document.getElementById('out');if(!/KAKAOTALK/i.test(navigator.userAgent))return;
+a.textContent=/iPhone|iPad/.test(navigator.userAgent)?'사파리로 열기':'다른 브라우저로 열기';a.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);a.hidden=false},9500);
+</script>
 <audio id="carol" src="carol.mp3" loop preload="auto"></audio>
 <script>
 {
@@ -92,15 +99,22 @@ let W,H,S,OX,OY,dpr;                       // S = 화면에서 배경 그림의 
 const X=x=>OX+x*S*D.ar,Y=y=>OY+y*S;
 const REST={x:D.cx,y:.925};
 let lit=0,starPos={...REST,s:1,r:0},lidPos={x:0,y:0,r:0,o:1};
+const M0=.2394,M1=.7794;let mob=null;        // 휴대폰은 가운데만 잘라 둔 가벼운 사진을 씀
+const skyIm=new Image;skyIm.src='sky.webp?v=7';
+function pick(){
+  const m=W/H<.6;if(m===mob)return;mob=m;
+  for(const n of['dark','lit']){const e=$(n);e.src=n+(m?'-m':'')+'.jpg?v=7';e.style.left=m?M0*100+'%':0;e.style.width=m?(M1-M0)*100+'%':'100%'}
+  if(!m)$('bg').src=(lit?'lit':'dark')+'.jpg?v=7';
+}
 function size(){
-  W=innerWidth;H=innerHeight;S=H;OX=W/2-D.cx*S*D.ar;OY=0;if(OX>0){document.body.classList.add('wide')}else{document.body.classList.remove('wide');OX=Math.max(OX,W-S*D.ar)}
+  W=innerWidth||screen.width;H=innerHeight||screen.height;pick();S=H;OX=W/2-D.cx*S*D.ar;OY=0;if(OX>0){document.body.classList.add('wide')}else{document.body.classList.remove('wide');OX=Math.max(OX,W-S*D.ar)}
   dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);
   Object.assign($('scene').style,{left:OX+'px',top:OY+'px',width:S*D.ar+'px',height:S+'px'});
   const L=D.lidBox,T=D.starBox,put=(e,b)=>Object.assign(e.style,{left:b[0]*100+'%',top:b[1]*100+'%',width:(b[2]-b[0])*100+'%',height:(b[3]-b[1])*100+'%'});
   put($('lid'),L);put($('lidl'),L);put($('stari'),T);
   const k=$('star').style;k.left=X(REST.x)+'px';k.top=Y(REST.y)+'px';k.width=k.height=Math.max(S*.12,64)+'px';
   $('letter').style.setProperty('--dx',X(D.gx)-W/2+'px');$('letter').style.setProperty('--dy',Y(D.rim)-H*.47+'px');
-  bk.width=W*dpr;bk.height=H*dpr;bg2.setTransform(dpr,0,0,dpr,0,0);for(const p of['webkitMaskSize','maskSize'])bk.style[p]=S*D.ar+'px '+S+'px';for(const p of['webkitMaskPosition','maskPosition'])bk.style[p]=OX+'px '+OY+'px';$('cam').style.transformOrigin=X(D.gx)-S*.07+'px '+Y(D.rim+.03)+'px';
+  bk.width=W*dpr;bk.height=H*dpr;bg2.setTransform(dpr,0,0,dpr,0,0);$('cam').style.transformOrigin=X(D.gx)-S*.07+'px '+Y(D.rim+.03)+'px';
   place();
 }
 function place(){
@@ -111,7 +125,7 @@ function place(){
 // ---- 빛 스프라이트
 function glow(c,n=64){const e=document.createElement('canvas');e.width=e.height=n;const k=e.getContext('2d'),q=k.createRadialGradient(n/2,n/2,0,n/2,n/2,n/2);q.addColorStop(0,'#fff');q.addColorStop(.12,`rgb(${c})`);q.addColorStop(.35,`rgba(${c},.28)`);q.addColorStop(1,`rgba(${c},0)`);k.fillStyle=q;k.fillRect(0,0,n,n);return e}
 const COL={w:'255,190,100',g:'255,170,60',r:'255,60,50',b:'90,140,255',e:'70,235,120',s:'225,235,255'},SP={};for(const k in COL)SP[k]=glow(COL[k]);
-const FW=['f1','f2','f3'].map(n=>{const i=new Image;i.src=n+'.webp?v=6';return i});let shows=[];
+const FW=['f1','f2','f3'].map(n=>{const i=new Image;i.src=n+'.webp?v=7';return i});let shows=[];
 const flake=(()=>{const e=document.createElement('canvas');e.width=e.height=32;const k=e.getContext('2d'),q=k.createRadialGradient(16,16,0,16,16,16);q.addColorStop(0,'rgba(255,255,255,.95)');q.addColorStop(.45,'rgba(240,246,255,.65)');q.addColorStop(1,'rgba(230,240,255,0)');k.fillStyle=q;k.fillRect(0,0,32,32);return e})();
 const dot=(s,x,y,r,a)=>{if(a<=.01)return;g.globalAlpha=Math.min(1,a);g.drawImage(s,x-r,y-r,r*2,r*2)};
 // ---- 눈
@@ -161,7 +175,7 @@ function drawSled(t,dt){
 }
 // ---- 전구 반짝임
 const bulbs=D.bulbs.map(b=>({x:b[0],y:b[1],c:b[2],p:rnd(0,TAU),v:rnd(1.200,3.600)}));
-beam=0,starGlow=.7,anims=[];
+let backOn=false,beam=0,starGlow=.7,anims=[];
 const tween=(d,f,ease=x=>x)=>calm?(f(1),Promise.resolve()):new Promise(r=>anims.push({t:0,d,f,ease,r}));
 const wait=s=>new Promise(r=>setTimeout(r,s*1000));
 const io=x=>x<.5?4*x*x*x:1-(-2*x+2)**3/2;
@@ -171,10 +185,15 @@ const drawShows=dt=>{
   shows=shows.filter(q=>(q.t+=dt)<q.d);for(const q of shows){const u=q.t/q.d,z=q.r*(.1+.9*(1-(1-clamp(u*1.700))**3.500));if(!q.i.complete||!q.i.naturalWidth)continue;g.save();g.translate(q.x,q.y+S*.02*u*u);g.rotate(q.a);g.scale(q.f,1);g.globalAlpha=clamp(u*14)*(1-clamp((u-.38)/.62)**1.300);g.drawImage(q.i,-z,-z,z*2,z*2);g.restore()}
 };
 function frame(ms){
+  requestAnimationFrame(frame);
   const t=ms/1000,dt=Math.min(.05,t-last||.016);last=t;
   for(const a of[...anims]){a.t+=dt;const u=clamp(a.t/a.d);a.f(a.ease(u));if(u>=1){anims.splice(anims.indexOf(a),1);a.r()}}
   g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);
-  bg2.clearRect(0,0,W,H);{const f=g;g=bg2;if(sled)drawSled(t,dt);drawShows(dt);g=f;g.globalAlpha=1}
+  if(sled||shows.length||backOn){          // 하늘에서만 보이게: 트리 모양을 빼고 그림
+    bg2.globalAlpha=1;bg2.globalCompositeOperation='source-over';bg2.clearRect(0,0,W,H);backOn=!!(sled||shows.length);
+    if(backOn){const f=g;g=bg2;try{if(sled)drawSled(t,dt);drawShows(dt)}finally{g=f}
+      if(skyIm.naturalWidth){bg2.globalAlpha=1;bg2.globalCompositeOperation='destination-in';bg2.drawImage(skyIm,OX,OY,S*D.ar,S);bg2.globalCompositeOperation='source-over'}}
+    g.globalAlpha=1}
   g.globalCompositeOperation='lighter';
   if(flash>.02){const q=g.createRadialGradient(W/2,0,0,W/2,0,S*.9);q.addColorStop(0,`rgba(${flashC},${.12*flash})`);q.addColorStop(1,`rgba(${flashC},0)`);g.globalAlpha=1;g.fillStyle=q;g.fillRect(0,0,W,H);flash*=Math.exp(-dt*3.5)}
   if(lit>0)for(const b of bulbs){const k=calm?.5:.5+.5*Math.sin(t*b.v+b.p);dot(SP[b.c],X(b.x),Y(b.y),S*(.005+.011*k*k),lit*(.05+.8*k*k))}
@@ -190,10 +209,10 @@ function frame(ms){
     if(b.fw){g.globalAlpha=a*.5;g.strokeStyle=`rgb(${COL[b.c]})`;g.lineWidth=S*.0009;g.beginPath();g.moveTo(b.x-b.vx*.2,b.y-b.vy*.2+S*.004);g.lineTo(b.x,b.y);g.stroke()}dot(SP[b.c],b.x,b.y,b.r*(b.fw?.7:1),a*(b.fw?.75:.9));bits[n++]=b}bits.length=n;
   g.globalCompositeOperation='source-over';
   for(const f of snow){f.y+=f.v*dt;if(f.y>1.03){f.y=-.03;f.x=Math.random()}const x=((f.x+Math.sin(t*.5+f.p)*.018+t*.006*(1+f.z))%1.04-.02)*W;dot(flake,x,f.y*H,S*(f.z>.8?.012:.0012+.0042*f.z),f.z>.8?.2:.4+.4*(1-f.z))}
-  g.globalAlpha=1;requestAnimationFrame(frame);
+  g.globalAlpha=1;
 }
 // ---- 소리
-const carol=$('carol'),buf={},raw={};for(const n of['rise','chang','shake','pop','boom'])raw[n]=fetch(n+'.mp3?v=6').then(r=>r.arrayBuffer()).catch(()=>null);let ac,muted=false;
+const carol=$('carol'),buf={},raw={};for(const n of['rise','chang','shake','pop','boom'])raw[n]=fetch(n+'.mp3?v=7').then(r=>r.arrayBuffer()).catch(()=>null);let ac,muted=false;
 function audioOn(){
   carol.play().catch(()=>{});
   try{ac=new(window.AudioContext||webkitAudioContext)();for(const n in raw)raw[n].then(b=>b&&ac.decodeAudioData(b.slice(0),d=>{buf[n]=d;if(n==='rise')sfx(n,.7)}))}catch(e){}
@@ -214,7 +233,7 @@ $('star').onclick=async()=>{
   starPos={...b,s:1,r:0};place();sfx('chang',1);
   for(let i=0;i<(calm?0:220);i++){const q=rnd(0,TAU),v=S*rnd(.04,.5);spark(X(b.x),Y(b.y),Math.cos(q)*v,Math.sin(q)*v,rnd(.5,1.600),S*rnd(.0015,.0045),i%4?'w':'s',S*.22)}
   if(!calm)tween(.7,u=>{$('flash').style.opacity=(1-u)**2*.85;$('scene').style.transform=u<1?`scale(${1+.012*(1-u)**2})`:'none'});
-  await tween(.42,u=>setLit(u<.16?u/.16:u<.36?1-.55*Math.sin((u-.16)/.2*Math.PI):1));setLit(1);$('bg').src='lit.jpg?v=6';
+  await tween(.42,u=>setLit(u<.16?u/.16:u<.36?1-.55*Math.sin((u-.16)/.2*Math.PI):1));setLit(1);if(!mob)$('bg').src='lit.jpg?v=7';
   tween(1.200,u=>{starGlow=1.900-.9*u;starPos.s=1+.35*(1-u)**3;place()});
   $('title').classList.add('off');await wait(1.300);flySled();setInterval(flySled,26000);
   await wait(calm?0:5);
@@ -233,8 +252,8 @@ const openGift=async()=>{
 $('close').onclick=()=>{showLetter(false);shots=0;if(!calm)nextShot=last+.6};
 $('again').onclick=()=>showLetter(true);
 addEventListener('resize',size);size();setLit(0);
-const ready=im=>im.decode?im.decode().catch(()=>{}):Promise.resolve();
-Promise.race([Promise.all(['dark','lit','lid','lidl','stari'].map(i=>ready($(i)))),wait(12)]).then(()=>{$('load').classList.add('off');requestAnimationFrame(frame)});
+const ready=im=>new Promise(r=>{if(im.complete&&im.naturalWidth)r();else im.onload=im.onerror=()=>r()});
+Promise.race([Promise.all(['dark','lit','lid','lidl','stari'].map(i=>ready($(i)))),wait(8)]).then(()=>{window.cardReady=1;$('load').classList.add('off');requestAnimationFrame(frame)});
 }
 </script>
 </body>
